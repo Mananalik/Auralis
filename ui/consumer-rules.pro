@@ -1,0 +1,2 @@
+-keep class androidx.databinding.** { *; }
+-keep class manan.player.ui.databinding.** { *; }

@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="manan.player.PlayMode" />
+
+        <variable
+            name="viewModel"
+            type="manan.player.lifecycle.PlayerViewModel" />
+
+    </data>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:context=".MainActivity"
+        tools:ignore="HardcodedText,ButtonStyle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp">
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Connected:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.connected),default=`false`}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Title:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.title}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Artist:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.artist}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Album:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.album}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="IconUri:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.iconUri}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="PlayProgress:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.playProgress)}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Duration:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.duration)}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Volume:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.volume)}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="TextPlayProgress:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.textPlayProgress ?? `00:00`}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="TextDuration:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.textDuration ?? `00:00`}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="BufferedProgress:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.bufferedProgress)}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="SleepTimerProgress:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.textSleepTimerProgress}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="SleepTimerTime:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.textSleepTimerTime}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="PlayPosition:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.playPosition)}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="PlayMode:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.playMode.toString()}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Speed:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.speed.toString()}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="PlaybackState:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.playbackState.toString()}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="MediaSession.State:" />
+
+                    <TextView
+                        android:id="@+id/tvMediaSessionState"
+                        android:layout_column="1"
+                        android:text="STATE_NONE" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Preparing:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.preparing)}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="Stalled:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{String.valueOf(viewModel.stalled)}" />
+
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_column="0"
+                        android:text="ErrorMessage:" />
+
+                    <TextView
+                        android:layout_column="1"
+                        android:text="@{viewModel.errorMessage}"
+                        android:textColor="@android:color/holo_red_dark" />
+
+                </TableRow>
+
+            </TableLayout>
+
+            <SeekBar
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:max="@{viewModel.duration}"
+                android:onStopTrackingTouch="@{viewModel::onStopTrackingTouch}"
+                android:onStartTrackingTouch="@{viewModel::onStartTrackingTouch}"
+                android:progress="@={viewModel.playProgress}"
+                android:secondaryProgress="@{viewModel.bufferedProgress}" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnConnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="onClick"
+                    android:text="connect"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnDisconnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="onClick"
+                    android:text="disconnect"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnShutdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="onClick"
+                    android:text="shutdown"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/btnSetPlaylist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="onClick"
+                    android:text="setPlaylist"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.play()}"
+                    android:text="play"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnPause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.pause()}"
+                    android:text="pause"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnPlayPause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.playPause()}"
+                    android:text="playPause"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnStop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.stop()}"
+                    android:text="stop"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSkipToPrevious"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.skipToPrevious()}"
+                    android:text="skipToPrevious"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnSkipToNext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.skipToNext()}"
+                    android:text="skipToNext"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnFastForward"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.fastForward()}"
+                    android:text="fastForward"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnRewind"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.rewind()}"
+                    android:text="rewind"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setPlayMode(PlayMode.PLAYLIST_LOOP)}"
+                    android:text="Playlist loop"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setPlayMode(PlayMode.LOOP)}"
+                    android:text="Loop"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setPlayMode(PlayMode.SHUFFLE)}"
+                    android:text="Shuffle"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setPlayMode(PlayMode.SINGLE_ONCE)}"
+                    android:text="Once"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/btnStartSleepTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.startSleepTimer(20_000)}"
+                    android:text="startSleepTimer: [20s]"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btnCancelSleepTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.cancelSleepTimer()}"
+                    android:text="cancelSleepTimer"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <ToggleButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="@{viewModel.waitPlayComplete}"
+                android:onCheckedChanged="@{(view, checked) -> viewModel.setWaitPlayComplete(checked)}"
+                android:textAllCaps="false"
+                android:textOff="WaitPlayComplete: false"
+                android:textOn="WaitPlayComplete: true" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginTop="8dp"
+                android:text="Volume:"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <SeekBar
+                android:id="@+id/sb_volume"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:max="100"
+                android:progress="@{(int)(viewModel.volume * 100)}" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginTop="8dp"
+                android:text="Speed:"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setSpeed(0.5F)}"
+                    android:text="0.5"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setSpeed(1.0F)}"
+                    android:text="1.0"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setSpeed(1.5F)}"
+                    android:text="1.5"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.setSpeed(2.0F)}"
+                    android:text="2.0"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginTop="8dp"
+                android:text="AudioEffect:"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStartAudioEffect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Start Audio Effect Activity"
+                android:textAllCaps="false" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginTop="8dp"
+                android:text="AudioScanner:"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/scanner_progress"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:max="100" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_start_scanner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="onClick"
+                    android:text="Start Audio Scanner"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btn_cancel_scanner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="onClick"
+                    android:text="Cancel Audio Scanner"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</layout>

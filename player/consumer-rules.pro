@@ -1,0 +1,2 @@
+-keep class manan.player.helper.VolumeEaseHelper { *; }
+-keep class manan.player.helper.VolumeEaseHelper$Callback { *; }
